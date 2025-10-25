@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste do Sistema de Cinema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #ff6b6b; text-align: center; }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .step {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 4px solid #ff6b6b;
+        }
+        .step strong { color: #ff6b6b; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 5px 10px 0;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        .btn:hover { background: #ff5252; }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .status.ok { background: #c8e6c9; color: #2e7d32; }
+        .status.error { background: #ffcdd2; color: #c62828; }
+    </style>
+</head>
+<body>
+    <h1>🎬 Teste do Sistema de Cinema</h1>
+
+    <div class="test-section">
+        <h2>📍 Localização do Projeto</h2>
+        <p><strong>Pasta:</strong> c:\Users\lucas\Downloads\TCS\projeto_cinema\</p>
+        <p><strong>Arquivos:</strong> index.html, cadastro-filmes.html, cadastro-salas.html, cadastro-sessoes.html, venda-ingressos.html, sessoes.html, style.css</p>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 COMO TESTAR</h2>
+        
+        <div class="step">
+            <strong>Opção 1: Abrir em VS Code (Recomendado)</strong>
+            <ol>
+                <li>Abra VS Code</li>
+                <li>Abra a pasta: c:\Users\lucas\Downloads\TCS\projeto_cinema\</li>
+                <li>Clique direito em index.html</li>
+                <li>Selecione "Open with Live Server" (se tiver a extensão)</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <strong>Opção 2: Abrir direto no navegador</strong>
+            <ol>
+                <li>Abra o Explorador de Arquivos</li>
+                <li>Navegue até: c:\Users\lucas\Downloads\TCS\projeto_cinema\</li>
+                <li>Duplo clique em index.html</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <strong>Opção 3: Usar PowerShell</strong>
+            <pre style="background: #111; color: #00ff00; padding: 10px; border-radius: 4px;">
+cd c:\Users\lucas\Downloads\TCS\projeto_cinema\
+start index.html
+            </pre>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>✅ CHECKLIST DE TESTES</h2>
+
+        <h3>1️⃣ Página Inicial (index.html)</h3>
+        <div class="step">
+            ☐ Menu de navegação visível com 6 links<br>
+            ☐ Dashboard mostrando: 0 filmes, 0 salas, 0 sessões, 0 ingressos<br>
+            ☐ Cards com ícones e cores bonitas<br>
+            ☐ Links são clicáveis
+        </div>
+
+        <h3>2️⃣ Cadastro de Filmes</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Clique em "Cadastro de Filmes"</li>
+                <li>Preencha com:
+                    <ul>
+                        <li>Título: "Homem-Aranha"</li>
+                        <li>Descrição: "Um herói em ação"</li>
+                        <li>Gênero: "Ação"</li>
+                        <li>Classificação: "12 anos"</li>
+                        <li>Duração: "150"</li>
+                        <li>Data de Estreia: uma data qualquer</li>
+                    </ul>
+                </li>
+                <li>Clique "Salvar Filme"</li>
+                <li>✅ Deve aparecer na tabela abaixo</li>
+            </ol>
+        </div>
+
+        <h3>3️⃣ Cadastro de Salas</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Clique em "Cadastro de Salas"</li>
+                <li>Preencha com:
+                    <ul>
+                        <li>Nome da Sala: "Sala 1"</li>
+                        <li>Capacidade: "100"</li>
+                        <li>Tipo: "3D"</li>
+                    </ul>
+                </li>
+                <li>Clique "Salvar Sala"</li>
+                <li>✅ Deve aparecer na tabela abaixo</li>
+            </ol>
+        </div>
+
+        <h3>4️⃣ Cadastro de Sessões</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Clique em "Cadastro de Sessões"</li>
+                <li>Os selects devem estar preenchidos:
+                    <ul>
+                        <li>Filme: "Homem-Aranha" (do filme cadastrado)</li>
+                        <li>Sala: "Sala 1" (da sala cadastrada)</li>
+                    </ul>
+                </li>
+                <li>Preencha:
+                    <ul>
+                        <li>Data e Hora: uma data e hora</li>
+                        <li>Preço: "35.00"</li>
+                        <li>Idioma: "Dublado"</li>
+                        <li>Formato: "3D"</li>
+                    </ul>
+                </li>
+                <li>Clique "Salvar Sessão"</li>
+                <li>✅ Deve aparecer na tabela com Filme, Sala, Data/Hora, Preço</li>
+            </ol>
+        </div>
+
+        <h3>5️⃣ Venda de Ingressos</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Clique em "Venda de Ingressos"</li>
+                <li>O select de Sessão deve estar preenchido com a sessão criada</li>
+                <li>Preencha:
+                    <ul>
+                        <li>Nome: "João Silva"</li>
+                        <li>CPF: "123.456.789-00"</li>
+                        <li>Assento: "A10"</li>
+                        <li>Tipo de Pagamento: "Cartão"</li>
+                    </ul>
+                </li>
+                <li>Clique "Confirmar Venda"</li>
+                <li>✅ Deve aparecer na tabela abaixo</li>
+            </ol>
+        </div>
+
+        <h3>6️⃣ Sessões Disponíveis</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Clique em "Sessões Disponíveis"</li>
+                <li>✅ Deve aparecer um card com:
+                    <ul>
+                        <li>Título do filme: "Homem-Aranha"</li>
+                        <li>Sala: "Sala 1"</li>
+                        <li>Data e Hora</li>
+                        <li>Preço: R$ 35.00</li>
+                        <li>Idioma, Formato, Duração, Classificação</li>
+                        <li>Botão "Comprar Ingresso"</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h3>7️⃣ Dashboard</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Volte para "Início" (index.html)</li>
+                <li>✅ Dashboard deve mostrar:
+                    <ul>
+                        <li>1 filme cadastrado</li>
+                        <li>1 sala cadastrada</li>
+                        <li>1 sessão agendada</li>
+                        <li>1 ingresso vendido</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h3>8️⃣ Persistência de Dados</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Feche a aba do navegador completamente</li>
+                <li>Abra index.html novamente</li>
+                <li>✅ Todos os dados devem estar lá!</li>
+                <li>(Isso significa que localStorage está funcionando)</li>
+            </ol>
+        </div>
+
+        <h3>9️⃣ Deletar Dados</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Em qualquer página de cadastro, clique em "Deletar"</li>
+                <li>✅ Deve pedir confirmação</li>
+                <li>✅ Após confirmar, o item deve desaparecer</li>
+            </ol>
+        </div>
+
+        <h3>🔟 Responsividade</h3>
+        <div class="step">
+            <strong>Teste:</strong>
+            <ol>
+                <li>Abra DevTools (F12)</li>
+                <li>Clique no ícone de dispositivo móvel</li>
+                <li>✅ Layout deve se adaptar para mobile</li>
+                <li>✅ Menu deve estar responsivo</li>
+                <li>✅ Tabelas devem estar legíveis</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🐛 SOLUÇÃO DE PROBLEMAS</h2>
+
+        <div class="step">
+            <strong>❌ Problema: "Página em branco"</strong><br>
+            ✅ Solução: 
+            <ol>
+                <li>Abra DevTools (F12)</li>
+                <li>Vá em Console</li>
+                <li>Veja se há erros vermelhos</li>
+                <li>Verifique se o arquivo está na pasta correta</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <strong>❌ Problema: "localStorage não funciona"</strong><br>
+            ✅ Solução:
+            <ol>
+                <li>Abra DevTools (F12)</li>
+                <li>Vá em Application → Local Storage</li>
+                <li>Procure pelas chaves: filmes, salas, sessoes, ingressos</li>
+                <li>Se não estiverem lá, algo está errado</li>
+                <li>Limpe cache: Ctrl+Shift+Del</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <strong>❌ Problema: "Selects vazios em Sessões"</strong><br>
+            ✅ Solução:
+            <ol>
+                <li>Você já cadastrou filmes e salas?</li>
+                <li>Se não, cadastre primeiro!</li>
+                <li>Os selects se preenchem automaticamente</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <strong>❌ Problema: "Botão Comprar não funciona"</strong><br>
+            ✅ Solução:
+            <ol>
+                <li>Clique em Sessões Disponíveis</li>
+                <li>Se vir cards, clique em "Comprar Ingresso"</li>
+                <li>Se não vir cards, crie uma sessão primeiro!</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 VERIFICAR DADOS NO localStorage</h2>
+        
+        <div class="step">
+            Abra DevTools (F12) e cole no Console:
+            <pre style="background: #111; color: #00ff00; padding: 10px; border-radius: 4px; overflow-x: auto;">
+console.log("Filmes:", JSON.parse(localStorage.getItem('filmes')))
+console.log("Salas:", JSON.parse(localStorage.getItem('salas')))
+console.log("Sessões:", JSON.parse(localStorage.getItem('sessoes')))
+console.log("Ingressos:", JSON.parse(localStorage.getItem('ingressos')))
+            </pre>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎯 RESULTADO ESPERADO</h2>
+        <div class="status ok">
+            ✅ Todos os formulários funcionando
+        </div>
+        <div class="status ok">
+            ✅ Dados salvando em localStorage
+        </div>
+        <div class="status ok">
+            ✅ Dados persistindo após fechar navegador
+        </div>
+        <div class="status ok">
+            ✅ Selects se preenchendo dinamicamente
+        </div>
+        <div class="status ok">
+            ✅ Dashboard atualizado em tempo real
+        </div>
+        <div class="status ok">
+            ✅ Layout responsivo funcionando
+        </div>
+        <div class="status ok">
+            ✅ Deletar com confirmação funcionando
+        </div>
+    </div>
+
+    <div class="test-section" style="text-align: center;">
+        <h2>🚀 COMEÇAR TESTE AGORA!</h2>
+        <button class="btn" onclick="abrirProjeto()">Abrir Projeto Cinema</button>
+        <button class="btn" onclick="abrirDevTools()">Abrir DevTools (F12)</button>
+    </div>
+
+    <script>
+        function abrirProjeto() {
+            alert('Navegue até:\nc:\\Users\\lucas\\Downloads\\TCS\\projeto_cinema\\index.html\n\nE abra em seu navegador!');
+        }
+        
+        function abrirDevTools() {
+            alert('Pressione F12 para abrir DevTools\n\nOu clique direito → Inspecionar');
+        }
+    </script>
+</body>
+</html>

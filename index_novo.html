@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 8px;
+        }
+
+        .form-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-save {
+            background: #28a745;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-save:hover {
+            background: #218838;
+        }
+
+        .btn-clear {
+            background: #6c757d;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-clear:hover {
+            background: #5a6268;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #f0f0f0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+            margin-top: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            td, th {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Cinema - Gestão de Filmes</h1>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">Total de Filmes</div>
+                <div class="stat-value" id="totalFilmes">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Melhor Avaliação</div>
+                <div class="stat-value" id="melhorAvaliacao">0</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Adicionar Novo Filme</h2>
+            <form id="formFilme">
+                <div class="form-group">
+                    <label>Título *</label>
+                    <input type="text" id="titulo" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gênero *</label>
+                    <select id="genero" required>
+                        <option value="">Selecione</option>
+                        <option value="Ação">Ação</option>
+                        <option value="Comédia">Comédia</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Ficção Científica">Ficção Científica</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Animação">Animação</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Duração (minutos) *</label>
+                    <input type="number" id="duracao" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Avaliação (1-10) *</label>
+                    <input type="number" id="avaliacao" min="1" max="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Sinopse</label>
+                    <textarea id="sinopse"></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-save">Salvar Filme</button>
+                    <button type="reset" class="btn-clear">Limpar</button>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <h2>Filmes Cadastrados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Gênero</th>
+                        <th>Duração</th>
+                        <th>Avaliação</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaFilmes">
+                    <tr>
+                        <td colspan="5" class="empty">Nenhum filme cadastrado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('formFilme');
+        const tabela = document.getElementById('tabelaFilmes');
+        const totalEl = document.getElementById('totalFilmes');
+        const melhorEl = document.getElementById('melhorAvaliacao');
+
+        function carregarFilmes() {
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            tabela.innerHTML = '';
+
+            if (filmes.length === 0) {
+                tabela.innerHTML = '<tr><td colspan="5" class="empty">Nenhum filme cadastrado</td></tr>';
+                totalEl.textContent = '0';
+                melhorEl.textContent = '0';
+                return;
+            }
+
+            totalEl.textContent = filmes.length;
+            const melhor = Math.max(...filmes.map(f => f.avaliacao));
+            melhorEl.textContent = melhor;
+
+            filmes.forEach((filme, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${filme.titulo}</td>
+                    <td>${filme.genero}</td>
+                    <td>${filme.duracao} min</td>
+                    <td>${filme.avaliacao}/10</td>
+                    <td><button type="button" class="btn-delete" onclick="deletarFilme(${index})">Deletar</button></td>
+                `;
+                tabela.appendChild(tr);
+            });
+        }
+
+        function deletarFilme(index) {
+            if (confirm('Tem certeza que deseja deletar este filme?')) {
+                const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+                filmes.splice(index, 1);
+                localStorage.setItem('filmes', JSON.stringify(filmes));
+                carregarFilmes();
+                alert('Filme deletado com sucesso!');
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const novoFilme = {
+                id: Date.now(),
+                titulo: document.getElementById('titulo').value,
+                genero: document.getElementById('genero').value,
+                duracao: parseInt(document.getElementById('duracao').value),
+                avaliacao: parseInt(document.getElementById('avaliacao').value),
+                sinopse: document.getElementById('sinopse').value
+            };
+
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            filmes.push(novoFilme);
+            localStorage.setItem('filmes', JSON.stringify(filmes));
+
+            form.reset();
+            carregarFilmes();
+            alert('Filme salvo com sucesso!');
+        });
+
+        window.addEventListener('load', carregarFilmes);
+    </script>
+</body>
+</html>

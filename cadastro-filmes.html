@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Filmes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎬 CinemaControl</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="active">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html">Sessões Disponíveis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Cadastro de Filmes</h2>
+
+        <form id="form-filme" class="form">
+            <div class="form-group">
+                <label for="titulo">Título *</label>
+                <input type="text" id="titulo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="genero">Gênero *</label>
+                <select id="genero" required>
+                    <option value="">Selecione um gênero</option>
+                    <option value="Ação">Ação</option>
+                    <option value="Comédia">Comédia</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Ficção Científica">Ficção Científica</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Animação">Animação</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="classificacao">Classificação Indicativa *</label>
+                <select id="classificacao" required>
+                    <option value="">Selecione a classificação</option>
+                    <option value="L">L - Livre</option>
+                    <option value="10">10 anos</option>
+                    <option value="12">12 anos</option>
+                    <option value="14">14 anos</option>
+                    <option value="16">16 anos</option>
+                    <option value="18">18 anos</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="duracao">Duração (em minutos) *</label>
+                <input type="number" id="duracao" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="estreia">Data de Estreia *</label>
+                <input type="date" id="estreia" required>
+            </div>
+
+            <button type="submit" class="btn-save">Salvar Filme</button>
+        </form>
+
+        <h3>Filmes Cadastrados</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Gênero</th>
+                    <th>Classificação</th>
+                    <th>Duração</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="filmes-list">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('form-filme');
+        const filmesList = document.getElementById('filmes-list');
+
+        function carregarFilmes() {
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            filmesList.innerHTML = '';
+
+            filmes.forEach((filme, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${filme.titulo}</td>
+                    <td>${filme.genero}</td>
+                    <td>${filme.classificacao}</td>
+                    <td>${filme.duracao}min</td>
+                    <td>
+                        <button onclick="deletarFilme(${index})" class="btn-delete">Deletar</button>
+                    </td>
+                `;
+                filmesList.appendChild(row);
+            });
+        }
+
+        function deletarFilme(index) {
+            if (confirm('Tem certeza que deseja deletar este filme?')) {
+                const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+                filmes.splice(index, 1);
+                localStorage.setItem('filmes', JSON.stringify(filmes));
+                carregarFilmes();
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const novoFilme = {
+                id: Date.now(),
+                titulo: document.getElementById('titulo').value,
+                descricao: document.getElementById('descricao').value,
+                genero: document.getElementById('genero').value,
+                classificacao: document.getElementById('classificacao').value,
+                duracao: parseInt(document.getElementById('duracao').value),
+                estreia: document.getElementById('estreia').value
+            };
+
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            filmes.push(novoFilme);
+            localStorage.setItem('filmes', JSON.stringify(filmes));
+
+            form.reset();
+            carregarFilmes();
+            alert('Filme salvo com sucesso!');
+        });
+
+        carregarFilmes();
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Salas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎬 CinemaControl</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cadastro-filmes.html">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="active">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html">Sessões Disponíveis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Cadastro de Salas</h2>
+
+        <form id="form-sala" class="form">
+            <div class="form-group">
+                <label for="nome-sala">Nome da Sala *</label>
+                <input type="text" id="nome-sala" required>
+            </div>
+
+            <div class="form-group">
+                <label for="capacidade">Capacidade *</label>
+                <input type="number" id="capacidade" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo *</label>
+                <select id="tipo" required>
+                    <option value="">Selecione um tipo</option>
+                    <option value="2D">2D</option>
+                    <option value="3D">3D</option>
+                    <option value="IMAX">IMAX</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-save">Salvar Sala</button>
+        </form>
+
+        <h3>Salas Cadastradas</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Capacidade</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="salas-list">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('form-sala');
+        const salasList = document.getElementById('salas-list');
+
+        function carregarSalas() {
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            salasList.innerHTML = '';
+
+            salas.forEach((sala, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${sala.nome}</td>
+                    <td>${sala.capacidade}</td>
+                    <td>${sala.tipo}</td>
+                    <td>
+                        <button onclick="deletarSala(${index})" class="btn-delete">Deletar</button>
+                    </td>
+                `;
+                salasList.appendChild(row);
+            });
+        }
+
+        function deletarSala(index) {
+            if (confirm('Tem certeza que deseja deletar esta sala?')) {
+                const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+                salas.splice(index, 1);
+                localStorage.setItem('salas', JSON.stringify(salas));
+                carregarSalas();
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const novaSala = {
+                id: Date.now(),
+                nome: document.getElementById('nome-sala').value,
+                capacidade: parseInt(document.getElementById('capacidade').value),
+                tipo: document.getElementById('tipo').value
+            };
+
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            salas.push(novaSala);
+            localStorage.setItem('salas', JSON.stringify(salas));
+
+            form.reset();
+            carregarSalas();
+            alert('Sala salva com sucesso!');
+        });
+
+        carregarSalas();
+    </script>
+</body>
+</html>

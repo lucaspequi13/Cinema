@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Sessões</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎬 CinemaControl</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cadastro-filmes.html">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="active">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html">Sessões Disponíveis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Cadastro de Sessões</h2>
+
+        <form id="form-sessao" class="form">
+            <div class="form-group">
+                <label for="filme">Filme *</label>
+                <select id="filme" required>
+                    <option value="">Selecione um filme</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sala">Sala *</label>
+                <select id="sala" required>
+                    <option value="">Selecione uma sala</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="data-hora">Data e Hora *</label>
+                <input type="datetime-local" id="data-hora" required>
+            </div>
+
+            <div class="form-group">
+                <label for="preco">Preço *</label>
+                <input type="number" id="preco" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="idioma">Idioma *</label>
+                <select id="idioma" required>
+                    <option value="">Selecione um idioma</option>
+                    <option value="Dublado">Dublado</option>
+                    <option value="Legendado">Legendado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="formato">Formato *</label>
+                <select id="formato" required>
+                    <option value="">Selecione um formato</option>
+                    <option value="2D">2D</option>
+                    <option value="3D">3D</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-save">Salvar Sessão</button>
+        </form>
+
+        <h3>Sessões Cadastradas</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Filme</th>
+                    <th>Sala</th>
+                    <th>Data e Hora</th>
+                    <th>Preço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="sessoes-list">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('form-sessao');
+        const sessoesList = document.getElementById('sessoes-list');
+        const filmeSelect = document.getElementById('filme');
+        const salaSelect = document.getElementById('sala');
+
+        function carregarFilmesSelect() {
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            filmeSelect.innerHTML = '<option value="">Selecione um filme</option>';
+            filmes.forEach(filme => {
+                const option = document.createElement('option');
+                option.value = filme.id;
+                option.textContent = filme.titulo;
+                filmeSelect.appendChild(option);
+            });
+        }
+
+        function carregarSalasSelect() {
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            salaSelect.innerHTML = '<option value="">Selecione uma sala</option>';
+            salas.forEach(sala => {
+                const option = document.createElement('option');
+                option.value = sala.id;
+                option.textContent = sala.nome;
+                salaSelect.appendChild(option);
+            });
+        }
+
+        function carregarSessoes() {
+            const sessoes = JSON.parse(localStorage.getItem('sessoes') || '[]');
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            
+            sessoesList.innerHTML = '';
+
+            sessoes.forEach((sessao, index) => {
+                const filme = filmes.find(f => f.id == sessao.filmeId);
+                const sala = salas.find(s => s.id == sessao.salaId);
+                const dataHora = new Date(sessao.dataHora).toLocaleString('pt-BR');
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${filme ? filme.titulo : 'Filme não encontrado'}</td>
+                    <td>${sala ? sala.nome : 'Sala não encontrada'}</td>
+                    <td>${dataHora}</td>
+                    <td>R$ ${sessao.preco.toFixed(2)}</td>
+                    <td>
+                        <button onclick="deletarSessao(${index})" class="btn-delete">Deletar</button>
+                    </td>
+                `;
+                sessoesList.appendChild(row);
+            });
+        }
+
+        function deletarSessao(index) {
+            if (confirm('Tem certeza que deseja deletar esta sessão?')) {
+                const sessoes = JSON.parse(localStorage.getItem('sessoes') || '[]');
+                sessoes.splice(index, 1);
+                localStorage.setItem('sessoes', JSON.stringify(sessoes));
+                carregarSessoes();
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const novaSessao = {
+                id: Date.now(),
+                filmeId: parseInt(document.getElementById('filme').value),
+                salaId: parseInt(document.getElementById('sala').value),
+                dataHora: document.getElementById('data-hora').value,
+                preco: parseFloat(document.getElementById('preco').value),
+                idioma: document.getElementById('idioma').value,
+                formato: document.getElementById('formato').value
+            };
+
+            const sessoes = JSON.parse(localStorage.getItem('sessoes') || '[]');
+            sessoes.push(novaSessao);
+            localStorage.setItem('sessoes', JSON.stringify(sessoes));
+
+            form.reset();
+            carregarSessoes();
+            alert('Sessão salva com sucesso!');
+        });
+
+        window.addEventListener('load', () => {
+            carregarFilmesSelect();
+            carregarSalasSelect();
+            carregarSessoes();
+        });
+    </script>
+</body>
+</html>

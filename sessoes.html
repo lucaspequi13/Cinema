@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessões Disponíveis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎬 CinemaControl</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cadastro-filmes.html">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="active">Sessões Disponíveis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Sessões Disponíveis</h2>
+
+        <div id="sessoes-grid" class="sessoes-grid">
+        </div>
+    </div>
+
+    <script>
+        function carregarSessoes() {
+            const sessoes = JSON.parse(localStorage.getItem('sessoes') || '[]');
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            const grid = document.getElementById('sessoes-grid');
+
+            grid.innerHTML = '';
+
+            if (sessoes.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 20px;">Nenhuma sessão disponível</p>';
+                return;
+            }
+
+            sessoes.forEach(sessao => {
+                const filme = filmes.find(f => f.id == sessao.filmeId);
+                const sala = salas.find(s => s.id == sessao.salaId);
+                const dataHora = new Date(sessao.dataHora);
+                const dataFormatada = dataHora.toLocaleDateString('pt-BR');
+                const horaFormatada = dataHora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+                const card = document.createElement('div');
+                card.className = 'sessao-card';
+                card.innerHTML = `
+                    <div class="sessao-header">
+                        <h3>${filme ? filme.titulo : 'Filme não encontrado'}</h3>
+                        <span class="classificacao">${filme ? filme.classificacao : 'L'}</span>
+                    </div>
+                    <div class="sessao-info">
+                        <p><strong>Sala:</strong> ${sala ? sala.nome : 'Sala não encontrada'} (${sala ? sala.tipo : ''})</p>
+                        <p><strong>Data:</strong> ${dataFormatada}</p>
+                        <p><strong>Hora:</strong> ${horaFormatada}</p>
+                        <p><strong>Idioma:</strong> ${sessao.idioma}</p>
+                        <p><strong>Formato:</strong> ${sessao.formato}</p>
+                        <p><strong>Duração:</strong> ${filme ? filme.duracao : '0'} minutos</p>
+                        <p><strong>Preço:</strong> R$ ${sessao.preco.toFixed(2)}</p>
+                    </div>
+                    <button onclick="comprarIngresso(${sessao.id})" class="btn">Comprar Ingresso</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function comprarIngresso(sessaoId) {
+            // Armazena a sessão selecionada e redireciona
+            localStorage.setItem('sessao-selecionada', sessaoId);
+            window.location.href = 'venda-ingressos.html';
+        }
+
+        window.addEventListener('load', carregarSessoes);
+    </script>
+</body>
+</html>

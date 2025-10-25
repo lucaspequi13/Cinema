@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema - Gestão Simples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            background-color: #f9f9f9;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .btn-save {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #0052a3;
+        }
+
+        .btn-clear {
+            background: #999;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #777;
+        }
+
+        .btn-delete {
+            background: #ff0000;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.9em;
+        }
+
+        .btn-delete:hover {
+            background: #cc0000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #333;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ccc;
+        }
+
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #e6f2ff;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: #e6f2ff;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .stat-box h3 {
+            color: #0066cc;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            button {
+                padding: 6px 10px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cinema - Gestão de Filmes</h1>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total de Filmes</h3>
+                <div class="stat-value" id="total-filmes">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>Melhor Avaliação</h3>
+                <div class="stat-value" id="melhor-avaliacao">0</div>
+            </div>
+        </div>
+
+        <h2>Adicionar Filme</h2>
+        <form id="form-filme">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Título *</label>
+                    <input type="text" id="titulo" required>
+                </div>
+                <div class="form-group">
+                    <label>Gênero *</label>
+                    <select id="genero" required>
+                        <option value="">Selecione</option>
+                        <option value="Ação">Ação</option>
+                        <option value="Comédia">Comédia</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Ficção Científica">Ficção Científica</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Animação">Animação</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Duração (minutos) *</label>
+                    <input type="number" id="duracao" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Avaliação (1-10) *</label>
+                    <input type="number" id="avaliacao" min="1" max="10" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Sinopse</label>
+                <textarea id="descricao"></textarea>
+            </div>
+
+            <button type="submit" class="btn-save">Salvar</button>
+            <button type="reset" class="btn-clear">Limpar</button>
+        </form>
+
+        <h2>Filmes Cadastrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Gênero</th>
+                    <th>Duração</th>
+                    <th>Avaliação</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="lista-filmes">
+                <tr>
+                    <td colspan="5" class="empty">Nenhum filme cadastrado</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('form-filme');
+        const tabela = document.getElementById('lista-filmes');
+        const totalEl = document.getElementById('total-filmes');
+        const melhorAvEl = document.getElementById('melhor-avaliacao');
+
+        function carregar() {
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            tabela.innerHTML = '';
+
+            if (filmes.length === 0) {
+                tabela.innerHTML = '<tr><td colspan="5" class="empty">Nenhum filme cadastrado</td></tr>';
+                totalEl.textContent = '0';
+                melhorAvEl.textContent = '0';
+                return;
+            }
+
+            totalEl.textContent = filmes.length;
+            const melhor = Math.max(...filmes.map(f => f.avaliacao));
+            melhorAvEl.textContent = melhor;
+
+            filmes.forEach((filme, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${filme.titulo}</td>
+                    <td>${filme.genero}</td>
+                    <td>${filme.duracao}min</td>
+                    <td>${filme.avaliacao}/10</td>
+                    <td><button class="btn-delete" onclick="deletar(${idx})">Deletar</button></td>
+                `;
+                tabela.appendChild(tr);
+            });
+        }
+
+        function deletar(idx) {
+            if (confirm('Deletar filme?')) {
+                const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+                filmes.splice(idx, 1);
+                localStorage.setItem('filmes', JSON.stringify(filmes));
+                carregar();
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const novo = {
+                id: Date.now(),
+                titulo: document.getElementById('titulo').value,
+                genero: document.getElementById('genero').value,
+                duracao: parseInt(document.getElementById('duracao').value),
+                avaliacao: parseInt(document.getElementById('avaliacao').value),
+                descricao: document.getElementById('descricao').value
+            };
+
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            filmes.push(novo);
+            localStorage.setItem('filmes', JSON.stringify(filmes));
+            form.reset();
+            carregar();
+            alert('Filme salvo!');
+        });
+
+        window.addEventListener('load', carregar);
+    </script>
+</body>
+</html>
